@@ -1,0 +1,24 @@
+<h1>社員一覧</h1>
+<a href="/new">+ 新規登録</a>
+<a href="/delete">+ 削除</a>
+
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>氏名</th>
+        <th>部署</th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+        <td>{{r.id}}</td>
+        <td>{{r.name}}</td>
+        <td>{{r.dept}}</td>
+        <td><!-- ここを修正：id を渡す -->
+            <form action="{{ url_for('delete_employee', id=r.id) }}" method="post">
+                <button type="submit">削除</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
