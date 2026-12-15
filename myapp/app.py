@@ -35,7 +35,7 @@ def new():
         finally:    
             conn.close()
         return redirect("/")
-    return render_template("new.html")
+    return render_template("new.html", error="")
 
 
 @app.route('/delete/<int:id>', methods=['POST'])

@@ -1,5 +1,13 @@
+{% if error %}
+ <p style="color: red;">{{ error }}</p>
+{% endif %} 
+
 <form method="post">
-    氏名 <input name="name">
-    部署 <input name="dept">
-    <button>登録</button>
+    <label>
+        氏名 <input name="name" value="{{ request.form.get('name', '')}}">
+    </label>
+    <label>    
+        部署 <input name="dept" value="{{ request.form.get('dept', '')}}">
+    </label>    
+    <button type="submit">登録</button>
 </form>
