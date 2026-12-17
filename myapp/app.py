@@ -64,6 +64,31 @@ def delete_employee(id):
     return redirect(url_for('index'))
 
 
+@app.route("/delete/select", methods=["GET", "POST"])
+def select_delete_employee():
+    if request.method == "POST":
+        # 選択されたIDを整数として取得する
+        employee_id = request.form.get("id", type=int)
+
+        if employee_id is None or employee_id <= 0:
+            abort(400, description="削除するIDを選択してください。")
+
+        # 既存の削除処理を呼び出す
+        return delete_employee(employee_id)
+
+    # 選択肢に表示する従業員を取得する
+    conn = get_conn()
+    try:
+        rows = conn.execute(
+            "SELECT id, name, dept "
+            "FROM employees ORDER BY id"
+        ).fetchall()
+    finally:
+        conn.close()
+
+    return render_template("delete_select.html", rows=rows)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
         

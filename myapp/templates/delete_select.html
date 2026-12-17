@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>従業員の削除</title>
+</head>
+<body>
+    <h1>従業員の削除</h1>
+
+    <form
+        action="{{ url_for('select_delete_employee') }}"
+        method="post"
+        onsubmit="return confirm('選択した従業員を削除します。よろしいですか？');"
+    >
+        <label for="id">削除するID：</label>
+        <select id="id" name="id" required>
+            <option value="">選択してください</option>
+
+            {% for row in rows %}
+                <option value="{{ row[0] }}">
+                    ID：{{ row[0] }} / 氏名：{{ row[1] }} / 部署：{{ row[2] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">削除</button>
+    </form>
+
+    <p><a href="{{ url_for('index') }}">一覧画面に戻る</a></p>
+</body>
+</html>
