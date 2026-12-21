@@ -1,5 +1,7 @@
 from db import get_conn
 from flask import Flask, render_template, request, redirect, url_for, abort
+from datetime import date
+
 
 app = Flask(__name__)
 
@@ -87,6 +89,63 @@ def select_delete_employee():
         conn.close()
 
     return render_template("delete_select.html", rows=rows)
+
+@app.route("/update", methods=["GET", "POST"])
+def update_employee():
+    if request.method == "GET":
+        # プルダウン用にIDと氏名を取得
+        conn = get_conn()
+        try:
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT ID, [name] FROM Employees ORDER BY ID"
+            )
+            employees = cursor.fetchall()
+
+            return render_template(
+                "update.html",
+                employees=employees
+            )
+        finally:
+            conn.close()
+
+    # POST：HTMLフォームから値を受け取る
+    employee_id = request.form.get("id", "").strip()
+    name = request.form.get("name", "").strip()
+    dept = request.form.get("dept", "").strip()
+    hire_date_text = request.form.get("hire_date", "").strip()
+
+    if not employee_id or not name or not dept or not hire_date_text:
+        return "すべての項目を入力してください。", 400
+
+    try:
+        employee_id = int(employee_id)
+        hire_date = date.fromisoformat(hire_date_text)
+    except ValueError:
+        return "IDまたは入社日の形式が正しくありません。", 400
+
+    conn = get_conn()
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            UPDATE Employees
+            SET [name] = ?, dept = ?, hire_date = ?
+            WHERE ID = ?
+            """,
+            (name, dept, hire_date, employee_id)
+        )
+
+        if cursor.rowcount == 0:
+            conn.rollback()
+            return "指定されたIDのデータが見つかりません。", 404
+
+        conn.commit()
+    finally:         
+        conn.close()
+    
+    return render_template("update.html")
+    
 
 
 if __name__ == "__main__":

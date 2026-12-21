@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>社員データ更新</title>
+</head>
+<body>
+  <h1>社員データ更新</h1>
+
+  <form action="{{ url_for('update_employee') }}" method="post">
+    <p>
+      <label for="id">更新する社員：</label>
+      <select id="id" name="id" required>
+        <option value="">-- IDを選択してください --</option>
+        {% for employee in employees %}
+          <option value="{{ employee.ID }}">
+            {{ employee.ID }}：{{ employee.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </p>
+
+    <p>
+      <label for="name">氏名：</label>
+      <input type="text" id="name" name="name" required>
+    </p>
+
+    <p>
+      <label for="dept">部署：</label>
+      <input type="text" id="dept" name="dept" required>
+    </p>
+
+    <p>
+      <label for="hire_date">入社日：</label>
+      <input type="date" id="hire_date" name="hire_date" required>
+    </p>
+
+    <button type="submit">更新</button>
+  </form>
+  <p><a href="{{ url_for('index') }}">一覧画面に戻る</a></p>
+</body>
+</html>
