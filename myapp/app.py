@@ -98,7 +98,7 @@ def update_employee():
         try:
             cursor = conn.cursor()
             cursor.execute(
-                "SELECT ID, [name] FROM Employees ORDER BY ID"
+                "SELECT ID, [name],[dept],[hire_date] FROM Employees ORDER BY ID"
             )
             employees = cursor.fetchall()
 
@@ -116,8 +116,9 @@ def update_employee():
     hire_date_text = request.form.get("hire_date", "").strip()
 
     if not employee_id or not name or not dept or not hire_date_text:
-        return "すべての項目を入力してください。", 400
-
+       
+        return f"すべての項目の入力は必須です", 400
+    
     try:
         employee_id = int(employee_id)
         hire_date = date.fromisoformat(hire_date_text)

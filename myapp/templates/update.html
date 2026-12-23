@@ -14,7 +14,7 @@
         <option value="">-- IDを選択してください --</option>
         {% for employee in employees %}
           <option value="{{ employee.ID }}">
-            {{ employee.ID }}：{{ employee.name }}
+            {{ employee.ID }}：{{ employee.name }}:{{employee.dept}}:{{employee.hire_date}}
           </option>
         {% endfor %}
       </select>
