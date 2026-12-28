@@ -1,3 +1,51 @@
-<form action="{{ url_for('delete_employee', id=emp.id) }}" method="post">
-    <button type="submit">削除</button>
-</form>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>社員一覧</title>
+</head>
+<body>
+    <h1>社員一覧</h1>
+
+    <!-- 上部の操作リンク（必要に応じてURLやリンク先を調整してください） -->
+    <div>
+        <a href="{{ url_for('add_employee') }}">+ 新規登録</a>
+    </div>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>氏名</th>
+                <th>部署</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.department }}</td>
+                <td>
+                    <!-- Flask-WTFなし・JavaScript分離版の削除フォーム -->
+                    <form action="{{ url_for('delete_employee', id=emp.id) }}" method="post" class="delete-form">
+                        <button type="submit">削除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- 削除確認ダイアログ用のJavaScript（ループの外・一番下に1つだけ配置） -->
+    <script>
+    document.querySelectorAll('.delete-form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            if (!confirm('削除しても宜しいですか')) {
+                e.preventDefault();
+            }
+        });
+    });
+    </script>
+</body>
